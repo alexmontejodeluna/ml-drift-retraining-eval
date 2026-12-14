@@ -1,0 +1,20 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - name: Download UCI Bank Marketing and verify SHA-256
+        run: driftmon download
+      - name: Run test suite
+        run: pytest -q
+      - name: Run CLI drift check smoke test
+        run: driftmon check-bank --ref-end 2008-07 --cur-start 2009-06

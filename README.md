@@ -1,6 +1,6 @@
 # When should you retrain a production ML model?
 
-[![tests](https://github.com/alexmontejodeluna/ml-drift-retraining-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/alexmontejodeluna/ml-drift-retraining-eval/actions/workflows/tests.yml)
+*Local CPU benchmark · Python 3.11+ · 8/8 `pytest` checks · MIT code / CC BY 4.0 data*
 
 A machine learning model in production rarely fails with an exception. It keeps returning valid probabilities while customer behaviour, macroeconomic conditions, or upstream joins silently drift underneath it. Teams usually respond in one of two ways: leave the model frozen until someone notices, or attach a univariate Population Stability Index (PSI ≥ 0.20) alarm and retrain whenever a column moves.
 
@@ -107,6 +107,8 @@ driftmon report
 driftmon plot
 pytest -q
 ```
+
+A ready-to-enable GitHub Actions workflow matching these exact commands is included at [`ci/tests.yml`](ci/tests.yml) (copy to `.github/workflows/tests.yml` with a `workflow`-scoped token or via the GitHub web UI to activate automated CI runs).
 
 ## Limitations
 
